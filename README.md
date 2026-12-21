@@ -36,7 +36,7 @@ This project is templated a Hatch-based Python package with:
 
 ## Documentation
 
-Project documentation is published at: 
+Project documentation is published at [terradue.github.io/pystac-ext-disaster](https://terradue.github.io/pystac-ext-disaster/).
 
 ## Contribute
 

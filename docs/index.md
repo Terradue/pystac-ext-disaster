@@ -16,18 +16,36 @@ limitations under the License.
 
 # pystac-ext-disaster
 
-Python implementation of the STAC Disaster  Extension Specification
-
-Use these docs by intent:
-
-- [Tutorials](tutorials/): learn by completing a guided path.
-- [How-to guides](how-to/): solve specific tasks.
-- [Reference](reference/): look up commands, APIs, and configuration.
-- [Explanation](explanation/): understand design decisions and concepts.
+Use `pystac-ext-disaster` to read and update Disaster Charter metadata on PySTAC
+Items and Collections, including Collection summaries. The module wraps the
+Disaster extension schema version **1.0.0**.
 
 ## Quick start
 
+Install with Python 3.11 or newer:
+
 ```bash
-pip install pystac-ext-disaster
-src/pystac/extensions --version
+python -m pip install pystac-ext-disaster
 ```
+
+```python
+from datetime import UTC, datetime
+
+import pystac
+from pystac.extensions.disaster import DisasterCharterExtension
+
+item = pystac.Item("flood-001", None, None, datetime(2026, 1, 1, tzinfo=UTC), {})
+disaster = DisasterCharterExtension.ext(item, add_if_missing=True)
+disaster.apply(activation_id=123, class_="activation", types=["flood"])
+assert item.properties["disaster:activation_id"] == 123
+```
+
+The wrapper updates the original STAC object in place. Property assignment does
+not perform full JSON Schema validation.
+
+## Explore the documentation
+
+- [First steps](tutorials/first-steps.md): create an Item and round-trip its metadata.
+- [How-to guides](how-to/index.md): install the package and manage extension fields.
+- [API reference](reference/api.md): inspect fields, methods, and supported targets.
+- [Architecture](explanation/architecture.md): understand storage and validation.
