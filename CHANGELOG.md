@@ -37,11 +37,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
-## [0.1.0] - 2026-01-01
+## [1.0.0] - 2026-12-21
 
 ### Added
 
 - Initial project release.
 
-[Unreleased]: https://github.com/Terradue/pystac-ext-disaster/compare/0.1.0...HEAD
-[0.1.0]: https://github.com/Terradue/pystac-ext-disaster/releases/tag/0.1.0
+[Unreleased]: https://github.com/Terradue/pystac-ext-disaster/compare/1.0.0...HEAD
+[1.0.0]: https://github.com/Terradue/pystac-ext-disaster/releases/tag/1.0.0

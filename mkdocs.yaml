@@ -13,9 +13,9 @@
 # limitations under the License.
 
 site_name: pystac-ext-disaster
-site_description: Python implementation of the STAC Disaster  Extension Specification
-site_url: 
-repo_url: 
+site_description: Python implementation of the STAC Disaster Extension Specification
+site_url: https://terradue.github.io/pystac-ext-disaster/
+repo_url: https://github.com/Terradue/pystac-ext-disaster
 repo_name: pystac-ext-disaster
 edit_uri: edit/main/docs/
 
@@ -30,7 +30,7 @@ nav:
   - How-to guides:
       - Overview: how-to/index.md
       - Install: how-to/install.md
-      - Use the CLI: how-to/use-cli.md
+      - Manage disaster metadata: how-to/use-extension.md
   - Reference:
       - Overview: reference/index.md
       - API: reference/api.md
@@ -40,18 +40,15 @@ nav:
 
 theme:
   name: readthedocs
-  features:
-    - navigation.sections
-    - navigation.indexes
-    - content.code.copy
-    - search.suggest
 
 plugins:
   - search
   - mkdocstrings:
       handlers:
         python:
-          paths: [src]
+          # Load the generated source directly without resolving the installed
+          # pystac namespace, which can hide this checkout.
+          paths: [src/pystac/extensions]
           options:
             docstring_style: google
             show_source: true

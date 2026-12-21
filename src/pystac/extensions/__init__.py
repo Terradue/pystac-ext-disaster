@@ -12,8 +12,8 @@
 # See the License for the specific language governing permissions and
 # limitations under the License.
 
-"""Python implementation of the STAC Disaster  Extension Specification"""
+"""Python implementation of the STAC Disaster Extension Specification."""
 
-from src/pystac/extensions.__about__ import __version__
+from .__about__ import __version__
 
 __all__ = ["__version__"]
