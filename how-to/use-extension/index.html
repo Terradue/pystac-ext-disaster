@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" >
+<head>
+    <meta charset="utf-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><link rel="canonical" href="https://terradue.github.io/pystac-ext-disaster/how-to/use-extension/" />
+      <link rel="shortcut icon" href="../../img/favicon.ico" />
+    <title>Manage disaster metadata - pystac-ext-disaster</title>
+    <link rel="stylesheet" href="../../css/theme.css" />
+    <link rel="stylesheet" href="../../css/theme_extra.css" />
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/styles/github.min.css" />
+        <link href="../../assets/_mkdocstrings.css" rel="stylesheet" />
+    
+      <script>
+        // Current page data
+        var mkdocs_page_name = "Manage disaster metadata";
+        var mkdocs_page_input_path = "how-to/use-extension.md";
+        var mkdocs_page_url = "/pystac-ext-disaster/how-to/use-extension/";
+      </script>
+    
+    <!--[if lt IE 9]>
+      <script src="../../js/html5shiv.min.js"></script>
+    <![endif]-->
+      <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/highlight.min.js"></script>
+      <script>hljs.highlightAll();</script> 
+</head>
+
+<body class="wy-body-for-nav" role="document">
+
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side stickynav">
+    <div class="wy-side-scroll">
+      <div class="wy-side-nav-search">
+          <a href="../.." class="icon icon-home"> pystac-ext-disaster
+        </a><div role="search">
+  <form id ="rtd-search-form" class="wy-form" action="../../search.html" method="get">
+      <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" title="Type search term here" />
+  </form>
+</div>
+      </div>
+
+      <div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../..">Home</a>
+                </li>
+              </ul>
+              <p class="caption"><span class="caption-text">Tutorials</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../../tutorials/">Overview</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../tutorials/first-steps/">First steps</a>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">How-to guides</span></p>
+              <ul class="current">
+                  <li class="toctree-l1"><a class="reference internal" href="../">Overview</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../install/">Install</a>
+                  </li>
+                  <li class="toctree-l1 current"><a class="reference internal current" href="#">Manage disaster metadata</a>
+    <ul class="current">
+    <li class="toctree-l2"><a class="reference internal" href="#update-or-remove-item-fields">Update or remove Item fields</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#add-collection-metadata-and-summaries">Add Collection metadata and summaries</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#validate-a-stac-object">Validate a STAC object</a>
+    </li>
+    </ul>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">Reference</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../../reference/">Overview</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../reference/api/">API</a>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">Explanation</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../../explanation/">Overview</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../explanation/architecture/">Architecture</a>
+                  </li>
+              </ul>
+      </div>
+    </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap">
+      <nav class="wy-nav-top" role="navigation" aria-label="Mobile navigation menu">
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../..">pystac-ext-disaster</a>
+        
+      </nav>
+      <div class="wy-nav-content">
+        <div class="rst-content"><div role="navigation" aria-label="breadcrumbs navigation">
+  <ul class="wy-breadcrumbs">
+    <li><a href="../.." class="icon icon-home" aria-label="Docs"></a></li>
+          <li class="breadcrumb-item">How-to guides</li>
+      <li class="breadcrumb-item active">Manage disaster metadata</li>
+    <li class="wy-breadcrumbs-aside">
+          <a href="https://github.com/Terradue/pystac-ext-disaster/edit/main/docs/how-to/use-extension.md">Edit on pystac-ext-disaster</a>
+    </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+            <div class="section" itemprop="articleBody">
+              
+                <!--
+Copyright 2026 Terradue
+
+Licensed under the Apache License, Version 2.0 (the "License");
+you may not use this file except in compliance with the License.
+You may obtain a copy of the License at
+
+    http://www.apache.org/licenses/LICENSE-2.0
+
+Unless required by applicable law or agreed to in writing, software
+distributed under the License is distributed on an "AS IS" BASIS,
+WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+See the License for the specific language governing permissions and
+limitations under the License.
+-->
+
+<h1 id="manage-disaster-metadata">Manage disaster metadata<a class="headerlink" href="#manage-disaster-metadata" title="Permanent link">&para;</a></h1>
+<h2 id="update-or-remove-item-fields">Update or remove Item fields<a class="headerlink" href="#update-or-remove-item-fields" title="Permanent link">&para;</a></h2>
+<p>Continue with the <code>item</code> created in <a href="../../tutorials/first-steps/">First steps</a>:</p>
+<div class="highlight"><pre><span></span><code><span class="kn">from</span><span class="w"> </span><span class="nn">pystac.extensions.disaster</span><span class="w"> </span><span class="kn">import</span> <span class="n">DisasterCharterExtension</span>
+
+<span class="n">disaster</span> <span class="o">=</span> <span class="n">DisasterCharterExtension</span><span class="o">.</span><span class="n">ext</span><span class="p">(</span><span class="n">item</span><span class="p">)</span>
+<span class="n">disaster</span><span class="o">.</span><span class="n">apply</span><span class="p">(</span><span class="n">activation_status</span><span class="o">=</span><span class="s2">"closed"</span><span class="p">,</span> <span class="n">country</span><span class="o">=</span><span class="s2">"Italy"</span><span class="p">,</span> <span class="n">regions</span><span class="o">=</span><span class="p">[</span><span class="s2">"Emilia-Romagna"</span><span class="p">])</span>
+<span class="n">disaster</span><span class="o">.</span><span class="n">resolution_class</span> <span class="o">=</span> <span class="s2">"HR"</span>
+<span class="k">assert</span> <span class="n">disaster</span><span class="o">.</span><span class="n">activation_id</span> <span class="o">==</span> <span class="mi">123</span>
+
+<span class="n">disaster</span><span class="o">.</span><span class="n">country</span> <span class="o">=</span> <span class="kc">None</span>
+<span class="k">assert</span> <span class="s2">"disaster:country"</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">item</span><span class="o">.</span><span class="n">properties</span>
+
+<span class="n">disaster</span><span class="o">.</span><span class="n">clear</span><span class="p">(</span><span class="s2">"regions"</span><span class="p">)</span>
+<span class="k">assert</span> <span class="s2">"disaster:regions"</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">item</span><span class="o">.</span><span class="n">properties</span>
+</code></pre></div>
+<p><code>apply()</code> accepts Python attribute names, including <code>class_</code>, and preserves
+omitted fields. Unknown names raise <code>TypeError</code>; fields unsupported on the
+object raise <code>pystac.ExtensionTypeError</code>. These name and target checks happen
+before any supplied fields are updated.</p>
+<p>Assigning <code>None</code> or calling <code>clear()</code> removes a field. To explicitly store JSON
+null, use <code>disaster.set_null("country")</code>. This does not establish that null is
+valid under the schema. <code>clear()</code> and <code>set_null()</code> raise <code>KeyError</code> for unknown
+attribute names.</p>
+<h2 id="add-collection-metadata-and-summaries">Add Collection metadata and summaries<a class="headerlink" href="#add-collection-metadata-and-summaries" title="Permanent link">&para;</a></h2>
+<div class="highlight"><pre><span></span><code><span class="kn">from</span><span class="w"> </span><span class="nn">datetime</span><span class="w"> </span><span class="kn">import</span> <span class="n">UTC</span><span class="p">,</span> <span class="n">datetime</span>
+
+<span class="kn">import</span><span class="w"> </span><span class="nn">pystac</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">pystac.extensions.disaster</span><span class="w"> </span><span class="kn">import</span> <span class="n">DisasterCharterExtension</span>
+
+<span class="n">collection</span> <span class="o">=</span> <span class="n">pystac</span><span class="o">.</span><span class="n">Collection</span><span class="p">(</span>
+    <span class="nb">id</span><span class="o">=</span><span class="s2">"disaster-activations"</span><span class="p">,</span>
+    <span class="n">description</span><span class="o">=</span><span class="s2">"Disaster Charter activations"</span><span class="p">,</span>
+    <span class="n">extent</span><span class="o">=</span><span class="n">pystac</span><span class="o">.</span><span class="n">Extent</span><span class="p">(</span>
+        <span class="n">pystac</span><span class="o">.</span><span class="n">SpatialExtent</span><span class="p">([[</span><span class="o">-</span><span class="mi">180</span><span class="p">,</span> <span class="o">-</span><span class="mi">90</span><span class="p">,</span> <span class="mi">180</span><span class="p">,</span> <span class="mi">90</span><span class="p">]]),</span>
+        <span class="n">pystac</span><span class="o">.</span><span class="n">TemporalExtent</span><span class="p">([[</span><span class="n">datetime</span><span class="p">(</span><span class="mi">2026</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="n">tzinfo</span><span class="o">=</span><span class="n">UTC</span><span class="p">),</span> <span class="kc">None</span><span class="p">]]),</span>
+    <span class="p">),</span>
+<span class="p">)</span>
+<span class="n">disaster</span> <span class="o">=</span> <span class="n">DisasterCharterExtension</span><span class="o">.</span><span class="n">ext</span><span class="p">(</span><span class="n">collection</span><span class="p">,</span> <span class="n">add_if_missing</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<span class="n">disaster</span><span class="o">.</span><span class="n">activation_status</span> <span class="o">=</span> <span class="s2">"open"</span>
+<span class="k">assert</span> <span class="n">collection</span><span class="o">.</span><span class="n">extra_fields</span><span class="p">[</span><span class="s2">"disaster:activation_status"</span><span class="p">]</span> <span class="o">==</span> <span class="s2">"open"</span>
+
+<span class="n">summaries</span> <span class="o">=</span> <span class="n">DisasterCharterExtension</span><span class="o">.</span><span class="n">summaries</span><span class="p">(</span><span class="n">collection</span><span class="p">)</span>
+<span class="n">summaries</span><span class="o">.</span><span class="n">activation_status</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"open"</span><span class="p">,</span> <span class="s2">"closed"</span><span class="p">]</span>
+<span class="n">summaries</span><span class="o">.</span><span class="n">activation_id</span> <span class="o">=</span> <span class="n">pystac</span><span class="o">.</span><span class="n">RangeSummary</span><span class="p">(</span><span class="mi">100</span><span class="p">,</span> <span class="mi">200</span><span class="p">)</span>
+<span class="k">assert</span> <span class="n">collection</span><span class="o">.</span><span class="n">summaries</span><span class="o">.</span><span class="n">to_dict</span><span class="p">()[</span><span class="s2">"disaster:activation_id"</span><span class="p">]</span> <span class="o">==</span> <span class="p">{</span>
+    <span class="s2">"minimum"</span><span class="p">:</span> <span class="mi">100</span><span class="p">,</span>
+    <span class="s2">"maximum"</span><span class="p">:</span> <span class="mi">200</span><span class="p">,</span>
+<span class="p">}</span>
+<span class="n">summaries</span><span class="o">.</span><span class="n">activation_status</span> <span class="o">=</span> <span class="kc">None</span>
+<span class="k">assert</span> <span class="s2">"disaster:activation_status"</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">collection</span><span class="o">.</span><span class="n">summaries</span><span class="o">.</span><span class="n">to_dict</span><span class="p">()</span>
+</code></pre></div>
+<p>Summary setters accept lists, <code>pystac.RangeSummary</code> values, JSON Schema
+dictionaries, or <code>None</code> to remove a summary. Setting a summary replaces its
+previous representation. Summaries are managed separately from Collection-level
+fields and are not computed automatically from Items.</p>
+<p>The current generated summary accessor for resolution is
+<code>summaries.disaster_resolution_class</code>, stored under
+<code>disaster:disaster:resolution_class</code>. Item and Collection metadata instead use
+<code>disaster.resolution_class</code>, stored under <code>disaster:resolution_class</code>.</p>
+<h2 id="validate-a-stac-object">Validate a STAC object<a class="headerlink" href="#validate-a-stac-object" title="Permanent link">&para;</a></h2>
+<p>After populating all metadata required by your schema, use PySTAC validation:</p>
+<div class="highlight"><pre><span></span><code><span class="n">item</span><span class="o">.</span><span class="n">validate</span><span class="p">()</span>
+</code></pre></div>
+<p>Validation requires PySTAC's validation dependencies, which can be installed
+with <code>python -m pip install 'pystac[validation]'</code>. It may retrieve schemas over
+the network. Invalid documents raise <code>pystac.STACValidationError</code>. The examples
+above demonstrate accessor behavior and do not claim full schema conformance.</p>
+              
+            </div>
+          </div><footer>
+    <div class="rst-footer-buttons" role="navigation" aria-label="Footer Navigation">
+        <a href="../install/" class="btn btn-neutral float-left" title="Install"><span class="icon icon-circle-arrow-left"></span> Previous</a>
+        <a href="../../reference/" class="btn btn-neutral float-right" title="Overview">Next <span class="icon icon-circle-arrow-right"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <!-- Copyright etc -->
+  </div>
+
+  Built with <a href="https://www.mkdocs.org/">MkDocs</a> using a <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a> provided by <a href="https://readthedocs.org">Read the Docs</a>.
+</footer>
+          
+        </div>
+      </div>
+
+    </section>
+
+  </div>
+
+  <div class="rst-versions" role="note" aria-label="Versions">
+  <span class="rst-current-version" data-toggle="rst-current-version">
+    
+        <span>
+          <a href="https://github.com/Terradue/pystac-ext-disaster" class="fa fa-code-fork" style="color: #fcfcfc"> pystac-ext-disaster</a>
+        </span>
+    
+    
+      <span><a href="../install/" style="color: #fcfcfc">&laquo; Previous</a></span>
+    
+    
+      <span><a href="../../reference/" style="color: #fcfcfc">Next &raquo;</a></span>
+    
+  </span>
+</div>
+    <script src="../../js/jquery-3.6.0.min.js"></script>
+    <script>var base_url = "../..";</script>
+    <script src="../../js/theme_extra.js"></script>
+    <script src="../../js/theme.js"></script>
+      <script src="../../search/main.js"></script>
+    <script>
+        jQuery(function () {
+            SphinxRtdTheme.Navigation.enable(true);
+        });
+    </script>
+
+</body>
+</html>
