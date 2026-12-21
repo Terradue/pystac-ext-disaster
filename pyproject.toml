@@ -74,7 +74,7 @@ include = [
 ]
 
 [tool.hatch.build.targets.wheel]
-packages = ["src/pystac/extensions"]
+packages = ["src/pystac"]
 
 # ---------------------------------------------------------------------------
 # Coverage
