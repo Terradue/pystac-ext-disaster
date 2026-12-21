@@ -31,7 +31,7 @@ from pystac.extensions.disaster import (
 this schema URI in the object's `stac_extensions`:
 
 ```text
-https://terradue.github.io/stac-extensions-disaster/v1.0.0/schema.json
+https://terradue.github.io/stac-extensions-disaster/v1.1.0/schema.json
 ```
 
 By default, `add_if_missing=False`: an unregistered object raises
@@ -59,9 +59,13 @@ constraints are enforced by validating the owning STAC object.
 | `resolution_class` | `disaster:resolution_class` | `VLR`, `LR`, `MR`, `HR`, `VHR` |
 | `types` | `disaster:types` | List of disaster types below |
 
-Disaster types: `flood`, `fire`, `earthquake`, `volcano`,
-`storm_hurricane_rural`, `storm_hurricane_urban`, `flood_large`, `flood_flash`,
-`cyclone`, `tsunami`, `snow_hazard`, `landslide`, `ice`, `oil_spill`, `other`.
+For new records, use `flood`, `fire`, `earthquake`, `volcano`, `storm_hurricane`,
+`cyclone`, `tsunami`, `snow_hazard`, `landslide`, `ice`, `oil_spill`,
+`explosive_event` or `other`.
+
+Version 1.1.0 still accepts `storm_hurricane_rural` and `storm_hurricane_urban`
+as deprecated variants of `storm_hurricane`, and `flood_large` and `flood_flash`
+as deprecated variants of `flood`. The accessor preserves these values.
 
 Collection summaries expose the same attribute names except `resolution_class`:
 the current generated interface uses `disaster_resolution_class` and the key

@@ -18,7 +18,7 @@ limitations under the License.
 
 Use `pystac-ext-disaster` to read and update Disaster Charter metadata on PySTAC
 Items and Collections, including Collection summaries. The module wraps the
-Disaster extension schema version **1.0.0**.
+Disaster extension schema version **1.1.0**.
 
 ## Quick start
 

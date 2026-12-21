@@ -74,13 +74,13 @@ def test_collection_field_lifecycle(generated: ModuleType, name: str, key: str) 
     obj = owner
     extension = generated.DisasterCharterExtension.ext(obj, add_if_missing=True)
     assert (
-        "https://terradue.github.io/stac-extensions-disaster/v1.0.0/schema.json"
+        "https://terradue.github.io/stac-extensions-disaster/v1.1.0/schema.json"
         in owner.stac_extensions
     )
     generated.DisasterCharterExtension.ext(obj, add_if_missing=True)
     assert (
         owner.stac_extensions.count(
-            "https://terradue.github.io/stac-extensions-disaster/v1.0.0/schema.json"
+            "https://terradue.github.io/stac-extensions-disaster/v1.1.0/schema.json"
         )
         == 1
     )
@@ -117,13 +117,13 @@ def test_item_field_lifecycle(generated: ModuleType, name: str, key: str) -> Non
     obj = owner
     extension = generated.DisasterCharterExtension.ext(obj, add_if_missing=True)
     assert (
-        "https://terradue.github.io/stac-extensions-disaster/v1.0.0/schema.json"
+        "https://terradue.github.io/stac-extensions-disaster/v1.1.0/schema.json"
         in owner.stac_extensions
     )
     generated.DisasterCharterExtension.ext(obj, add_if_missing=True)
     assert (
         owner.stac_extensions.count(
-            "https://terradue.github.io/stac-extensions-disaster/v1.0.0/schema.json"
+            "https://terradue.github.io/stac-extensions-disaster/v1.1.0/schema.json"
         )
         == 1
     )
@@ -139,3 +139,27 @@ def test_item_field_lifecycle(generated: ModuleType, name: str, key: str) -> Non
     assert key not in extension.properties
     with pytest.raises(TypeError):
         extension.apply(**{"not:a:generated:field": "invalid"})
+
+
+def test_item_preserves_current_and_legacy_disaster_types(generated: ModuleType) -> None:
+    item = pystac.Item("test", None, None, datetime(2026, 1, 1, tzinfo=UTC), {})
+    extension = generated.DisasterCharterExtension.ext(item, add_if_missing=True)
+    extension.types = ["storm_hurricane", "explosive_event", "flood_flash"]
+    serialized = item.to_dict()
+    assert serialized["properties"]["disaster:types"] == [
+        "storm_hurricane",
+        "explosive_event",
+        "flood_flash",
+    ]
+    restored = pystac.Item.from_dict(serialized)
+    assert generated.DisasterCharterExtension.ext(restored).types == extension.types
+
+
+def test_registration_requires_current_schema(generated: ModuleType) -> None:
+    item = pystac.Item("test", None, None, datetime(2026, 1, 1, tzinfo=UTC), {})
+    legacy_uri = "https://terradue.github.io/stac-extensions-disaster/v1.0.0/schema.json"
+    item.stac_extensions = [legacy_uri]
+    assert not generated.DisasterCharterExtension.has_extension(item)
+    with pytest.raises(pystac.ExtensionNotImplemented):
+        generated.DisasterCharterExtension.ext(item)
+    assert item.stac_extensions == [legacy_uri]
