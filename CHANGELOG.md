@@ -35,7 +35,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Security
 
-### Added
+## [1.1.0] - 2026-12-21
+
+### Changed
+
+- Register the [Disaster v1.1.0 schema](https://terradue.github.io/stac-extensions-disaster/v1.1.0/schema.json) on Items and Collections. Existing v1.0.0 registrations require explicit migration.
+- Support `storm_hurricane` and `explosive_event` in the typed `disaster:types` accessor. The schema still accepts the deprecated `storm_hurricane_rural`, `storm_hurricane_urban`, `flood_large` and `flood_flash` values.
 
 ## [1.0.0] - 2026-12-21
 
@@ -43,5 +48,6 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - Initial project release.
 
-[Unreleased]: https://github.com/Terradue/pystac-ext-disaster/compare/1.0.0...HEAD
-[1.0.0]: https://github.com/Terradue/pystac-ext-disaster/releases/tag/1.0.0
+[Unreleased]: https://github.com/Terradue/pystac-ext-disaster/compare/v1.1.0...HEAD
+[1.1.0]: https://github.com/Terradue/pystac-ext-disaster/compare/v1.0.0...v1.1.0
+[1.0.0]: https://github.com/Terradue/pystac-ext-disaster/releases/tag/v1.0.0

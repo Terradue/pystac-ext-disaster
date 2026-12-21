@@ -32,7 +32,7 @@ from pystac.extensions.base import (
 
 import pystac
 
-SCHEMA_URI = "https://terradue.github.io/stac-extensions-disaster/v1.0.0/schema.json"
+SCHEMA_URI = "https://terradue.github.io/stac-extensions-disaster/v1.1.0/schema.json"
 FIELD_TARGETS = {
     "disaster:activation_id": ["collection", "item", "summary"],
     "disaster:activation_status": ["collection", "item", "summary"],
@@ -298,6 +298,21 @@ class DisasterCharterExtension(
                 "oil_spill",
                 "other",
             ]
+            | Literal[
+                "fire",
+                "earthquake",
+                "volcano",
+                "storm_hurricane",
+                "flood",
+                "cyclone",
+                "tsunami",
+                "snow_hazard",
+                "landslide",
+                "ice",
+                "oil_spill",
+                "explosive_event",
+                "other",
+            ]
         ]
         | None
     ):
@@ -305,11 +320,11 @@ class DisasterCharterExtension(
         self._check_field("disaster:types")
         if "disaster:types" in self.properties:
             return cast(
-                "list[Literal['flood', 'fire', 'earthquake', 'volcano', 'storm_hurricane_rural', 'storm_hurricane_urban', 'flood_large', 'flood_flash', 'cyclone', 'tsunami', 'snow_hazard', 'landslide', 'ice', 'oil_spill', 'other']] | None",
+                "list[Literal['flood', 'fire', 'earthquake', 'volcano', 'storm_hurricane_rural', 'storm_hurricane_urban', 'flood_large', 'flood_flash', 'cyclone', 'tsunami', 'snow_hazard', 'landslide', 'ice', 'oil_spill', 'other'] | Literal['fire', 'earthquake', 'volcano', 'storm_hurricane', 'flood', 'cyclone', 'tsunami', 'snow_hazard', 'landslide', 'ice', 'oil_spill', 'explosive_event', 'other']] | None",
                 self.properties["disaster:types"],
             )
         return cast(
-            "list[Literal['flood', 'fire', 'earthquake', 'volcano', 'storm_hurricane_rural', 'storm_hurricane_urban', 'flood_large', 'flood_flash', 'cyclone', 'tsunami', 'snow_hazard', 'landslide', 'ice', 'oil_spill', 'other']] | None",
+            "list[Literal['flood', 'fire', 'earthquake', 'volcano', 'storm_hurricane_rural', 'storm_hurricane_urban', 'flood_large', 'flood_flash', 'cyclone', 'tsunami', 'snow_hazard', 'landslide', 'ice', 'oil_spill', 'other'] | Literal['fire', 'earthquake', 'volcano', 'storm_hurricane', 'flood', 'cyclone', 'tsunami', 'snow_hazard', 'landslide', 'ice', 'oil_spill', 'explosive_event', 'other']] | None",
             self._get_property("disaster:types", object),
         )
 
@@ -332,6 +347,21 @@ class DisasterCharterExtension(
                 "landslide",
                 "ice",
                 "oil_spill",
+                "other",
+            ]
+            | Literal[
+                "fire",
+                "earthquake",
+                "volcano",
+                "storm_hurricane",
+                "flood",
+                "cyclone",
+                "tsunami",
+                "snow_hazard",
+                "landslide",
+                "ice",
+                "oil_spill",
+                "explosive_event",
                 "other",
             ]
         ]

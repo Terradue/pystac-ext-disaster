@@ -42,7 +42,7 @@ Check the installed module:
 python -c "from pystac.extensions.disaster import DisasterCharterExtension; print(DisasterCharterExtension.get_schema_uri())"
 ```
 
-The schema URI should end in `/v1.0.0/schema.json`.
+The schema URI should end in `/v1.1.0/schema.json`.
 
 ## Build the documentation locally
 

@@ -24,7 +24,7 @@ The public API lives in `src/pystac/extensions/disaster.py` and is imported as
 - `DisasterCharterExtension` manages Item and Collection fields.
 - `SummariesDisasterCharterExtension` manages Collection summaries.
 
-The generated module identifies schema version 1.0.0 through `SCHEMA_URI`.
+The generated module identifies schema version 1.1.0 through `SCHEMA_URI`.
 Its field maps describe the Python names, serialized keys, and supported targets.
 Generated Python must be updated through the source schema and generation
 workflow. This repository's current Taskfile does not expose a model-generation
